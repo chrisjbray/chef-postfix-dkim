@@ -11,11 +11,17 @@ UserID      <%= @user_id %>
 # privileged user (e.g. Postfix)
 #UMask			002
 
+<% if node['postfix_dkim']['authenticated_canary'] == true -%>
+KeyTable file:/etc/opendkim-key-table
+SigningTable refile:/etc/opendkim-signing-table
+SetupPolicyScript /etc/opendkim-signing-policy.lua
+<% else -%>
 # Sign for example.com with key in /etc/mail/dkim.key using
 # selector '2007' (e.g. 2007._domainkey.example.com)
 Domain			<%= @domain %>
 KeyFile     <%= @keyfile %>
 Selector		<%= @selector %>
+<% end -%>
 
 # Common settings. See opendkim.conf(5) for more information.
 AutoRestart		<%= @autorestart %>

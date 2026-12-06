@@ -1,1 +1,2 @@
 - [x] Support an explicit OpenDKIM runtime user and key directory mode.
+- [x] Keep single-domain signing by default and support the opt-in authenticated signing policy.
