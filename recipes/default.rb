@@ -34,6 +34,7 @@ template "/etc/opendkim.conf" do
   variables(
     domain:       node['postfix_dkim']['domain'],
     keyfile:      node['postfix_dkim']['keyfile'],
+    user_id:      node['postfix_dkim']['user_id'],
     selector:     node['postfix_dkim']['selector'],
     autorestart:  (node['postfix_dkim']['autorestart'] ? 'yes' : 'no'),
     send_headers: node['postfix_dkim']['sender_headers'],
@@ -54,7 +55,7 @@ template "/etc/default/opendkim" do
 end
 
 directory File.dirname(node['postfix_dkim']['keyfile']) do
-  mode 0755
+  mode node['postfix_dkim']['keydir_mode']
 end
 
 bash "generate and install key" do
